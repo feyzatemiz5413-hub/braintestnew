@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainBox Türkiye (7 Yaş)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>BrainBox Türkiye</h1>
+            <div id="score-board">Puan: <span id="score">0</span></div>
+        </header>
+
+        <main id="game-area">
+            <!-- Başlangıç Ekranı -->
+            <div id="intro-screen" class="screen active">
+                <h2>Hafıza Oyunu Başlasın!</h2>
+                <p>Kartı 10 saniye boyunca dikkatlice incele ve aklında tut.</p>
+                <button id="start-game-btn">Oyuna Başla</button>
+            </div>
+
+            <!-- Kart Alanı -->
+            <div id="card-container" class="screen">
+                <div class="card-flipper">
+                    <!-- Kartın Ön Yüzü: Gözlem Aşaması -->
+                    <div id="card-front" class="card-face">
+                        <img id="card-image" src="" alt="BrainBox Kartı">
+                        <div id="card-info"></div>
+                        <div id="timer-bar"></div>
+                    </div>
+                    <!-- Kartın Arka Yüzü: Soru Aşaması -->
+                    <div id="card-back" class="card-face">
+                        <img src="dosyalar/kart_arka.png" alt="Soru İşareti">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soru Alanı -->
+            <div id="question-screen" class="screen">
+                <h2 id="question-text"></h2>
+                <div id="options-container">
+                    <!-- Cevap seçenekleri buraya JS ile eklenecek -->
+                </div>
+                <button id="next-card-btn" class="hidden">Sonraki Kart</button>
+            </div>
+
+            <!-- Sonuç Ekranı -->
+            <div id="result-screen" class="screen">
+                <h2>Oyun Bitti!</h2>
+                <p>Toplam Puanın: <span id="final-score">0</span></p>
+                <button id="restart-game-btn">Tekrar Oyna</button>
+            </div>
+
+        </main>
+    </div>
+
+    <audio id="bg-music" src="dosyalar/background_music.mp3" loop></audio>
+    <audio id="correct-sfx" src="dosyalar/correct_answer.mp3"></audio>
+    <audio id="wrong-sfx" src="dosyalar/wrong_answer.mp3"></audio>
+    <script src="animations.js"></script>
+</body>
+</html>
+
